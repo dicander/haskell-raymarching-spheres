@@ -1,0 +1,29 @@
+resolver: lts-20.26
+
+# Tell Stack to look in the local folder you just cloned
+packages:
+  - .
+  - accelerate-llvm/accelerate-llvm
+  - accelerate-llvm/accelerate-llvm-native
+
+extra-deps:
+  # Core Accelerate (still fine to pull from GitHub)
+  - github: AccelerateHS/accelerate
+    commit: master
+  - h-raylib-5.5.0.0
+  
+  # LLVM Bindings
+  - github: llvm-hs/llvm-hs
+    commit: llvm-15
+    subdirs:
+      - llvm-hs
+      - llvm-hs-pure
+
+  # Libraries
+  - linear-accelerate-0.7.0.0
+  - lens-5.2.3
+  - half-0.3.1
+  - cuda-0.10.2.0
+  - monadLib-3.10.3
+
+allow-newer: true
